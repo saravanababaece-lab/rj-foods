@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <p>FRESH • DELICIOUS • FAST</p>
+
+        <h1>Delicious Food,<br>
+            Delivered to Your Doorstep.
+        </h1>
+
+        <p>
+            Order your favourite meals from
+            Royal Foods Delivery.
+        </p>
+
+        <form method="get" class="search">
+            <input type="text"
+                   name="search"
+                   placeholder="Search your favourite food..."
+                   value="{{ request.GET.search }}">
+            <button type="submit">Search</button>
+        </form>
+
+        <a href="#menu" class="btn">Order Now</a>
+    </div>
+{%load static %}
+
+    <div class="hero-icon">
+    <img src="{% static 'images/burger2.avif' %}" alt="Food">
+</div>
+
+</section>
+
+<section class="container">
+
+    <h2>Explore Food Categories</h2>
+
+    <div class="categories">
+        <a href="{% url 'home' %}">All Foods</a>
+
+        {% for value, label in categories %}
+            <a href="?category={{ value|urlencode }}">
+                {{ label }}
+            </a>
+        {% endfor %}
+    </div>
+
+    <h2 id="menu">Our Delicious Menu</h2>
+
+    <div class="food-grid">
+
+        {% for food in foods %}
+        <div class="food-card">
+
+            {% if food.image %}
+                <img src="{{ food.image.url }}"
+                     alt="{{ food.name }}">
+            {% else %}
+                <div class="placeholder">🍽️</div>
+            {% endif %}
+
+            <div class="food-info">
+
+                <small>{{ food.category }}</small>
+         
+<div class="food-rating">
+
+    <span style="color: #ffb400; font-size: 25px;">
+        ★★★★
+    </span>
+
+    <span style="color: #cccccc; font-size: 25px;">
+        ★
+    </span>
+
+    <span>4.0/5</span>
+
+</div>                
+
+                <h3>{{ food.name }}</h3>
+
+                <p>{{ food.description }}</p>
+
+                <h3 class="price">₹{{ food.price }}</h3>
+
+                <form method="post"
+                      action="{% url 'add_to_cart' food.id %}">
+                    {% csrf_token %}
+
+                    <button type="submit">
+                        Add to Cart +
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+        {% empty %}
+            <p>No food items found.</p>
+        {% endfor %}
+
+    </div>
+</section>
+
+{% endblock %}

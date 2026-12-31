@@ -1,0 +1,61 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Royal Foods Delivery</title>
+    <link rel="stylesheet"
+          href="{% static 'style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="logo" href="{% url 'home' %}">
+        👑 Royal Foods
+    </a>
+
+    <div class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'cart' %}">🛒 Cart</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'history' %}">
+                My Orders
+            </a>
+
+            <span>Hello, {{ user.username }}</span>
+
+            <form method="post"
+                  action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">
+                Register
+            </a>
+        {% endif %}
+    </div>
+</nav>
+
+{% for message in messages %}
+    <div class="message">{{ message }}</div>
+{% endfor %}
+
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer>
+    <h3>Royal Foods Delivery</h3>
+    <p>Fresh Food. Fast Delivery. Happy Customers.</p>
+    <p>© Royal Foods Delivery. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

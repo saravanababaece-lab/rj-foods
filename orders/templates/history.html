@@ -1,0 +1,43 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="container">
+
+    <h1>My Orders</h1>
+
+    {% for order in orders %}
+
+    <div class="order-card">
+
+        <h2>Order #{{ order.id }}</h2>
+
+        <p>Date: {{ order.created_at }}</p>
+        <p>Address: {{ order.address }}</p>
+        <p>Phone: {{ order.phone }}</p>
+
+        {% for item in order.items.all %}
+            <p>
+                {{ item.food.name }}
+                × {{ item.quantity }}
+            </p>
+        {% endfor %}
+
+        <p>Payment: {{ order.get_payment_method_display }}</p>
+
+        <h3>Total: ₹{{ order.total }}</h3>
+
+        <p class="status">
+            Status: {{ order.status }}
+        </p>
+
+    </div>
+
+    {% empty %}
+        <p>You have not placed any orders.</p>
+    {% endfor %}
+
+</section>
+
+{% endblock %}
